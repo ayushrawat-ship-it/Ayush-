@@ -38,3 +38,7 @@ footer{padding:36px 0 46px;border-top:1px solid var(--bd);background:var(--bg2);
 .fwa .i{width:22px;height:22px}
 @media(max-width:560px){.fwa span{display:none}.fwa{padding:15px}}
 .leg h2{margin-top:30px}.leg ul{padding-left:20px}
+
+body{font-family:Inter,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3,.btn,.eyebrow,.k{font-family:'Plus Jakarta Sans',Inter,-apple-system,Segoe UI,sans-serif}
+.script{font-family:Caveat,'Segoe Script',cursive;font-weight:700;letter-spacing:0;font-size:1.22em;line-height:1;display:inline-block;transform:rotate(-2deg);transform-origin:left bottom;color:var(--tt)}
