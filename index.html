@@ -185,6 +185,21 @@ p{margin-bottom:.7em}
 .acc .card p{display:none}.acc .card.open p{display:block;margin-top:6px}
 .acc .card .stepn,.acc .card .k{font-size:.65rem}
 }
+.burger,.mo{display:none}
+@media(max-width:900px){
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:pointer;flex:none}
+.burger span{display:block;height:2px;background:var(--tx);border-radius:2px;transition:transform .2s,opacity .2s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav .w{position:relative}
+.logo{margin-right:auto}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border:1px solid var(--bd);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 20px 40px -20px rgba(8,48,40,.35);padding:8px 16px 14px}
+nav.open .links{display:flex}
+.links a{padding:14px 6px;font-size:1rem;color:var(--tx);border-bottom:1px solid var(--bd)}
+.links a:last-child{border-bottom:0}
+.mo{display:block}
+}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -226,8 +241,8 @@ p{margin-bottom:.7em}
 </defs></svg>
 
 <nav><div class="w"><a class="logo" href="#home" aria-label="Ayrise Scale"><img src="logo.png?v=3" alt="Ayrise Scale"></a>
-<div class="links"><a href="#approach">Approach</a><a href="#strategy">Strategy</a><a href="#cases">Case studies</a><a href="blog/">Blog</a><a href="free-trial/">Free Trial</a></div>
-<a class="btn ncta" href="#contact">Connect <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></nav>
+<div class="links" id="nl"><a href="#approach">Approach</a><a href="#strategy">Strategy</a><a href="#cases">Case studies</a><a href="blog/">Blog</a><a href="free-trial/">Free Trial</a><a class="mo" href="#faq">FAQ</a><a class="mo" href="#contact">Contact</a></div>
+<a class="btn ncta" href="#contact">Connect <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nl"><span></span><span></span><span></span></button></div></nav>
 
 <header class="hero" id="home"><div class="w hgrid">
 <div>
@@ -402,6 +417,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 document.querySelectorAll('.acc .card').forEach(c=>{const h=c.querySelector('h3');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','false');
  const t=()=>{if(!matchMedia('(max-width:600px)').matches)return;const o=c.classList.toggle('open');h.setAttribute('aria-expanded',o)};
  h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+
+(function(){const n=document.querySelector('nav'),b=document.getElementById('burger');
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+b.addEventListener('click',()=>set(!n.classList.contains('open')));
+document.querySelectorAll('#nl a').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});})();
 (function(){
 const cs=[...document.querySelectorAll('.cs')],tabs=document.getElementById('tabs'),pos=document.getElementById('cpos'),pv=document.getElementById('cprev'),nx=document.getElementById('cnext');
 let flt='all',cur=0;
