@@ -42,3 +42,5 @@ footer{padding:36px 0 46px;border-top:1px solid var(--bd);background:var(--bg2);
 body{font-family:Inter,-apple-system,Segoe UI,sans-serif}
 h1,h2,h3,.btn,.eyebrow,.k{font-family:'Plus Jakarta Sans',Inter,-apple-system,Segoe UI,sans-serif}
 .script{font-family:Caveat,'Segoe Script',cursive;font-weight:700;letter-spacing:0;font-size:1.22em;line-height:1;display:inline-block;transform:rotate(-2deg);transform-origin:left bottom;color:var(--tt)}
+.hl{color:var(--hl)}.script{color:var(--hl)!important}
+:root{--hl:#e0502f}
