@@ -176,6 +176,15 @@ p{margin-bottom:.7em}
 .g4 .card .ic,.flow .card .ic,.g3 .card .ic{width:38px;height:38px;border-radius:12px}
 .g4 .card .ic .i,.flow .card .ic .i,.g3 .card .ic .i{width:20px;height:20px}
 }
+@media(max-width:600px){
+.card.offer{display:none}
+.acc .card{cursor:pointer}
+.acc .card h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acc .card h3::after{content:"+";color:var(--tt);font-size:1.2rem;flex:none}
+.acc .card.open h3::after{content:"–"}
+.acc .card p{display:none}.acc .card.open p{display:block;margin-top:6px}
+.acc .card .stepn,.acc .card .k{font-size:.65rem}
+}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -234,7 +243,7 @@ p{margin-bottom:.7em}
 
 <section id="approach"><span class="wm"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div class="w">
 <div class="sh"><div class="head"><span class="eyebrow"><span class="ic s"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>01 / Introduction</span><h2>Good advertising starts with <span class="hl">people.</span></h2><p>I look beyond the ad itself: at the business, the customer, and the reason someone would choose it.</p></div><img class="pic" src="img/p-intro.png?v=3" width="960" height="630" alt="Illustration: understand, find the opportunity, build and improve around one clear advertising goal" loading="lazy" decoding="async"></div>
-<div class="g3">
+<div class="g3 acc">
 <div class="card"><span class="stepn">STEP 1</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Understand</h3><p>What does the business really offer, and which outcome matters most?</p></div>
 <div class="card"><span class="stepn">STEP 2</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg></span><h3>Find the opportunity</h3><p>Where are the right customers, and what makes this business stand out?</p></div>
 <div class="card"><span class="stepn">STEP 3</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg></span><h3>Build &amp; improve</h3><p>Turn insight into strategy, launch with intent, and learn from the data.</p></div></div>
@@ -246,7 +255,7 @@ p{margin-bottom:.7em}
 
 <section><span class="wm"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><div class="w">
 <div class="sh"><div class="head"><span class="eyebrow"><span class="ic s"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span>02 / Discovery</span><h2>First, understand the <span class="hl">business.</span></h2><p>The groundwork comes before the ad spend. These four areas shape every decision that follows.</p></div><img class="pic" src="img/p-discovery.png?v=3" width="960" height="630" alt="Illustration: a business at the centre, with market, competition, customer and goal around it" loading="lazy" decoding="async"></div>
-<div class="g4">
+<div class="g4 acc">
 <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span class="k">01 / The business</span><h3>What are we selling?</h3><p>What makes it valuable, who it is for, and what success looks like for the owner.</p></div>
 <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="k">02 / The market</span><h3>Is there demand?</h3><p>How customers discover, compare and choose similar products or services.</p></div>
 <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="k">03 / The competition</span><h3>Who else is competing?</h3><p>What competitors offer, how they say it, and where they leave a gap.</p></div>
@@ -389,6 +398,10 @@ addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
 [['mail','email'],['wa','whatsapp'],['wa2','whatsapp'],['wa3','whatsapp_float']].forEach(([id,m])=>{const a=document.getElementById(id);if(a)a.addEventListener('click',()=>{try{if(window.fbq)fbq('track','Contact')}catch(_){}try{gtag('event','contact_click',{method:m})}catch(_){}})});
 
+
+document.querySelectorAll('.acc .card').forEach(c=>{const h=c.querySelector('h3');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','false');
+ const t=()=>{if(!matchMedia('(max-width:600px)').matches)return;const o=c.classList.toggle('open');h.setAttribute('aria-expanded',o)};
+ h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 (function(){
 const cs=[...document.querySelectorAll('.cs')],tabs=document.getElementById('tabs'),pos=document.getElementById('cpos'),pv=document.getElementById('cprev'),nx=document.getElementById('cnext');
 let flt='all',cur=0;
